@@ -18,12 +18,12 @@ jobs:
 
       - name: Configure build name based on current date
         run: |
-          echo "BUILDNAME=firmware-$(date +%Y%m%d-%H%M)" >> "$GITHUB_ENV"
+          echo "BUILDNAME=ovmf-$(date +%Y%m%d-%H%M)" >> "$GITHUB_ENV"
 
-      - name: Build kernel
+      - name: Build firmware
         run: bash build.sh
 
-      - name: Verify kernel build 
+      - name: Verify firmware build 
         run: sha256sum --check --status CHECKSUMS.sha256
 
       # Create a draft release before publishing so we can use immutable releases
